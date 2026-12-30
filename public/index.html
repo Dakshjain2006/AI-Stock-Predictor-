@@ -68,8 +68,8 @@ canvas{display:block;width:100%!important}
 
 <div class="loading-overlay" id="loading">
   <div class="spinner"></div>
-  <div class="load-txt" id="load-msg">Asking Claude...</div>
-  <div class="load-sub">Powered by Claude AI · Educational use only</div>
+  <div class="load-txt" id="load-msg">Asking the AI...</div>
+  <div class="load-sub">Powered by Groq · Educational use only</div>
 </div>
 
 <div class="container">
@@ -129,7 +129,7 @@ canvas{display:block;width:100%!important}
 </div>
 
 <script>
-const MSGS = ['Asking Claude...','Writing the overview...','Listing the main risks...'];
+const MSGS = ['Asking the AI...','Writing the overview...','Listing the main risks...'];
 let msgInt;
 
 function pick(s){ document.getElementById('ticker-input').value=s; analyze(); }
@@ -169,9 +169,7 @@ If you do not recognise the ticker, use the name "Unknown company" and say so in
     const data = await res.json();
     if(data.error){ throw new Error(data.error.message||'API error'); }
 
-    let raw='';
-    for(const b of (data.content||[])) if(b.type==='text') raw+=b.text;
-    raw = raw.replace(/```json|```/gi,'').trim();
+    let raw = (data.text||'').replace(/```json|```/gi,'').trim();
 
     // Extract JSON object
     const s=raw.indexOf('{'), e=raw.lastIndexOf('}');

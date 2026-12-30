@@ -2,7 +2,7 @@
   "name": "company-overview",
   "version": "1.0.0",
   "private": true,
-  "description": "Explains what a listed company does with the Claude API",
+  "description": "Explains what a listed company does with Groq",
   "main": "server.js",
   "author": "Daksh Jain",
   "scripts": {
