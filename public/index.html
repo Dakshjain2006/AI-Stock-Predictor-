@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Stock Predictor — Daksh Jain</title>
+<title>Company Overview — Daksh Jain</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -66,40 +66,15 @@ canvas{display:block;width:100%!important}
 </head>
 <body>
 
-<div class="ticker-bar">
-  <div class="ticker-inner">
-    <span class="tick"><span class="sym">AAPL</span><span class="up">189.45 +1.24%</span></span>
-    <span class="tick"><span class="sym">GOOGL</span><span class="up">141.20 +0.83%</span></span>
-    <span class="tick"><span class="sym">MSFT</span><span class="dn">415.30 -0.31%</span></span>
-    <span class="tick"><span class="sym">TSLA</span><span class="dn">198.76 -1.52%</span></span>
-    <span class="tick"><span class="sym">AMZN</span><span class="up">185.90 +2.14%</span></span>
-    <span class="tick"><span class="sym">NVDA</span><span class="up">820.40 +3.41%</span></span>
-    <span class="tick"><span class="sym">META</span><span class="up">522.15 +1.73%</span></span>
-    <span class="tick"><span class="sym">NFLX</span><span class="dn">611.30 -0.62%</span></span>
-    <span class="tick"><span class="sym">TCS</span><span class="up">3812.00 +0.95%</span></span>
-    <span class="tick"><span class="sym">RELIANCE</span><span class="up">2944.50 +1.12%</span></span>
-    <span class="tick"><span class="sym">AAPL</span><span class="up">189.45 +1.24%</span></span>
-    <span class="tick"><span class="sym">GOOGL</span><span class="up">141.20 +0.83%</span></span>
-    <span class="tick"><span class="sym">MSFT</span><span class="dn">415.30 -0.31%</span></span>
-    <span class="tick"><span class="sym">TSLA</span><span class="dn">198.76 -1.52%</span></span>
-    <span class="tick"><span class="sym">AMZN</span><span class="up">185.90 +2.14%</span></span>
-    <span class="tick"><span class="sym">NVDA</span><span class="up">820.40 +3.41%</span></span>
-    <span class="tick"><span class="sym">META</span><span class="up">522.15 +1.73%</span></span>
-    <span class="tick"><span class="sym">NFLX</span><span class="dn">611.30 -0.62%</span></span>
-    <span class="tick"><span class="sym">TCS</span><span class="up">3812.00 +0.95%</span></span>
-    <span class="tick"><span class="sym">RELIANCE</span><span class="up">2944.50 +1.12%</span></span>
-  </div>
-</div>
-
 <div class="loading-overlay" id="loading">
   <div class="spinner"></div>
-  <div class="load-txt" id="load-msg">Analyzing market data...</div>
+  <div class="load-txt" id="load-msg">Asking Claude...</div>
   <div class="load-sub">Powered by Claude AI · Educational use only</div>
 </div>
 
 <div class="container">
-  <div class="head-top"><h1>Stock Predictor</h1><span class="beta-tag">AI Powered</span></div>
-  <p class="head-sub">Enter any stock symbol for AI-driven sentiment, trend &amp; risk analysis. Educational purposes only — no real financial data.</p>
+  <div class="head-top"><h1>Company Overview</h1><span class="beta-tag">AI Powered</span></div>
+  <p class="head-sub">Enter a stock symbol to read what the company does and its main risks. Written by AI from its training data, so it can be wrong or out of date. It has no live prices and makes no predictions.</p>
 
   <div class="search-area">
     <div class="field">
@@ -136,26 +111,13 @@ canvas{display:block;width:100%!important}
       </div>
     </div>
 
-    <div class="metrics-grid">
-      <div class="metric"><div class="metric-label">Trend</div><div class="metric-val" id="m-trend">—</div></div>
-      <div class="metric"><div class="metric-label">Momentum</div><div class="metric-val" id="m-mom">—</div></div>
-      <div class="metric"><div class="metric-label">Volatility</div><div class="metric-val" id="m-vol">—</div></div>
-      <div class="metric"><div class="metric-label">Sentiment</div><div class="metric-val" id="m-sent">—</div></div>
-    </div>
-
-    <div class="chart-card">
-      <div class="card-title">// Simulated 60-Day Price Pattern</div>
-      <canvas id="price-chart" height="140"></canvas>
-    </div>
-
     <div class="two-col">
       <div class="analysis-card">
-        <div class="card-title">// AI Market Analysis</div>
+        <div class="card-title">// What It Does</div>
         <div class="analysis-text" id="analysis-text">—</div>
-        <div class="signal-row" id="signal-row"></div>
       </div>
       <div class="analysis-card">
-        <div class="card-title">// Key Risk Factors</div>
+        <div class="card-title">// Main Risks</div>
         <div class="analysis-text" id="risk-text">—</div>
       </div>
     </div>
@@ -167,7 +129,7 @@ canvas{display:block;width:100%!important}
 </div>
 
 <script>
-const MSGS = ['Fetching market sentiment...','Running technical analysis...','Processing sector data...','Generating AI outlook...','Compiling risk factors...'];
+const MSGS = ['Asking Claude...','Writing the overview...','Listing the main risks...'];
 let msgInt;
 
 function pick(s){ document.getElementById('ticker-input').value=s; analyze(); }
@@ -189,22 +151,19 @@ async function analyze(){
   document.getElementById('analyze-btn').disabled=true;
   showLoading();
 
-  const prompt = `You are a stock market analyst AI for an educational portfolio project. Analyze the stock ticker: "${ticker}".
+  const prompt = `Give a short educational overview of the listed company with the ticker "${ticker}".
+Do not give prices, forecasts, or advice to buy or sell.
 
-Return ONLY a valid JSON object with no markdown formatting, no code fences, no extra text. Just raw JSON:
-{"name":"Full company name","sector":"Industry sector","trend":"Bullish or Bearish or Neutral","momentum":"Strong or Moderate or Weak","volatility":"High or Medium or Low","sentiment":"Positive or Negative or Mixed","signals":["BUY"],"priceDirection":"up or down or sideways","analysis":"3-4 informative sentences about the company, recent sector dynamics, and key performance drivers.","risks":"2-3 sentences on main risk factors: competitive, regulatory, macroeconomic, or company-specific."}
+Return ONLY valid JSON, with no markdown:
+{"name":"Full company name","sector":"Industry sector","analysis":"3-4 sentences on what the company does and how it earns money","risks":"2-3 sentences on its main business risks"}
 
-If the ticker is completely unknown, still return valid JSON with name "${ticker} (Unknown)" and neutral values. Signals array must contain 1-2 items from: BUY, HOLD, SELL, WATCH.`;
+If you do not recognise the ticker, use the name "Unknown company" and say so in the analysis.`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages',{
+    const res = await fetch('/api/overview',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:800,
-        messages:[{role:'user',content:prompt}]
-      })
+      body:JSON.stringify({prompt})
     });
 
     const data = await res.json();
@@ -228,7 +187,6 @@ If the ticker is completely unknown, still return valid JSON with name "${ticker
   document.getElementById('analyze-btn').disabled=false;
 }
 
-function cls(v, map){ for(const [k,c] of Object.entries(map)) if(v===k) return c; return 'neutral'; }
 
 function render(ticker, d){
   document.getElementById('res-ticker').textContent = ticker;
@@ -236,57 +194,13 @@ function render(ticker, d){
   document.getElementById('res-sector').textContent = d.sector||'';
   document.getElementById('res-date').textContent = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 
-  const setMetric=(id,val,map)=>{ const el=document.getElementById(id); el.textContent=val||'—'; el.className='metric-val '+(map?cls(val,map):''); };
-  setMetric('m-trend',d.trend,{Bullish:'up',Bearish:'dn',Neutral:'neutral'});
-  setMetric('m-mom',d.momentum,{Strong:'up',Weak:'dn',Moderate:'neutral'});
-  setMetric('m-vol',d.volatility,{High:'dn',Low:'up',Medium:'neutral'});
-  setMetric('m-sent',d.sentiment,{Positive:'up',Negative:'dn',Mixed:'neutral'});
   document.getElementById('analysis-text').textContent = d.analysis||'—';
   document.getElementById('risk-text').textContent = d.risks||'—';
 
-  const sigs = Array.isArray(d.signals)?d.signals:['HOLD'];
-  document.getElementById('signal-row').innerHTML =
-    sigs.map(s=>`<span class="signal ${s.toLowerCase()}">${s}</span>`).join('')+
-    `<span style="font-size:10px;color:#1a2020;margin-left:8px;font-family:'JetBrains Mono',monospace">AI SIGNAL · EDUCATIONAL</span>`;
-
-  drawChart(d.priceDirection||'sideways');
   document.getElementById('result-area').style.display='block';
   document.getElementById('result-area').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function drawChart(dir){
-  const canvas=document.getElementById('price-chart');
-  const dpr=window.devicePixelRatio||1;
-  const cW=canvas.parentElement.clientWidth-48, cH=140;
-  canvas.style.width=cW+'px'; canvas.style.height=cH+'px';
-  canvas.width=cW*dpr; canvas.height=cH*dpr;
-  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
-  const W=cW,H=cH,N=60;
-  const bias=dir==='up'?0.38:dir==='down'?-0.38:0.02;
-  let p=100; const pts=[p];
-  for(let i=1;i<N;i++){ p=Math.max(5,p+(Math.random()-0.48)*2.6+bias+(Math.random()-0.5)*0.1); pts.push(p); }
-  const mn=Math.min(...pts)*0.996, mx=Math.max(...pts)*1.004;
-  const pad={t:12,b:20,l:8,r:8};
-  const sy=v=>pad.t+(1-(v-mn)/(mx-mn))*(H-pad.t-pad.b);
-  const sx=i=>pad.l+(i/(N-1))*(W-pad.l-pad.r);
-  ctx.clearRect(0,0,W,H);
-  ctx.strokeStyle='#10141a'; ctx.lineWidth=1;
-  for(let g=0;g<=4;g++){ const y=pad.t+g*(H-pad.t-pad.b)/4; ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
-  const isUp=pts[N-1]>=pts[0];
-  const lc=isUp?'#00d67d':'#ff4757';
-  const fg=ctx.createLinearGradient(0,0,0,H);
-  fg.addColorStop(0,isUp?'rgba(0,214,125,0.2)':'rgba(255,71,87,0.2)');
-  fg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.beginPath(); ctx.moveTo(sx(0),sy(pts[0]));
-  for(let i=1;i<N;i++){ const cpx=(sx(i-1)+sx(i))/2; ctx.bezierCurveTo(cpx,sy(pts[i-1]),cpx,sy(pts[i]),sx(i),sy(pts[i])); }
-  ctx.lineTo(sx(N-1),H); ctx.lineTo(sx(0),H); ctx.closePath(); ctx.fillStyle=fg; ctx.fill();
-  ctx.beginPath(); ctx.strokeStyle=lc; ctx.lineWidth=2; ctx.moveTo(sx(0),sy(pts[0]));
-  for(let i=1;i<N;i++){ const cpx=(sx(i-1)+sx(i))/2; ctx.bezierCurveTo(cpx,sy(pts[i-1]),cpx,sy(pts[i]),sx(i),sy(pts[i])); }
-  ctx.stroke();
-  ctx.beginPath(); ctx.arc(sx(N-1),sy(pts[N-1]),4,0,Math.PI*2); ctx.fillStyle=lc; ctx.fill();
-  ctx.fillStyle='#223'; ctx.font='10px monospace'; ctx.textAlign='right';
-  ctx.fillText(mx.toFixed(1),W-4,pad.t+10); ctx.fillText(mn.toFixed(1),W-4,H-pad.b);
-}
 </script>
 </body>
 </html>
